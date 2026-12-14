@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ကားအရစ်ကျ မှတ်တမ်း</title>
+<meta name="description" content="ကားအရစ်ကျ လစဉ်ကြေး မှတ်တမ်းနှင့် ဝင်ငွေ/အသုံး နေ့စဉ်မှတ်တမ်း">
+<meta name="theme-color" content="#0e7c86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ကားအရစ်ကျ">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="appHeader">
+  <div class="header-inner">
+    <img src="logo.svg" alt="" class="header-logo">
+    <div>
+      <div class="header-title">ကားအရစ်ကျ</div>
+      <div class="header-sub" id="headerSub"></div>
+    </div>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<button id="fab" aria-label="မှတ်တမ်းအသစ် ထည့်ရန်">＋</button>
+
+<nav id="tabbar">
+  <button data-view="home" class="tab active"><span class="tab-icon">🏠</span><span>ပင်မ</span></button>
+  <button data-view="history" class="tab"><span class="tab-icon">🧾</span><span>မှတ်တမ်း</span></button>
+  <button data-view="months" class="tab"><span class="tab-icon">📅</span><span>လစဉ်</span></button>
+  <button data-view="settings" class="tab"><span class="tab-icon">⚙️</span><span>ဆက်တင်</span></button>
+</nav>
+
+<div id="sheetWrap" class="hidden">
+  <div id="sheetBackdrop"></div>
+  <div id="sheet"></div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
